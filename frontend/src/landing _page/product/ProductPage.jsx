@@ -1,4 +1,4 @@
-import React from "react";
+import { Fragment } from "react";
 import Hero from "./Hero";
 import RightSection from "./RightSection";
 import LeftSection from "./LeftSection";
@@ -52,17 +52,17 @@ let leftSectiondata = [
   },
 ];
 
-export default function () {
+export default function ProductPage() {
   return (
     <>
       <Hero />
       {rightSectiondata.map((rightData, index) => (
-        <React.Fragment key={rightData.name}>
+        <Fragment key={rightData.name}>
           <RightSection data={rightData} />
           {leftSectiondata[index] && (
             <LeftSection data={leftSectiondata[index]} />
           )}
-        </React.Fragment>
+        </Fragment>
       ))}
       <p className="mt-5 text-center text-muted">
         Want to know more about our tech? check out Zerodha tech.blog

@@ -1,4 +1,3 @@
-import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import HomePage from "./landing _page/home/HomePage";
 import SignUp from "./landing _page/signup/SignUp";
