@@ -5,7 +5,7 @@ const bcrypt = require("bcrypt");
 const COOKIE_MAX_AGE = 3 * 24 * 60 * 60 * 1000;
 const cookieOptions = () => ({
   httpOnly: true,
-  sameSite: "lax",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
   secure: process.env.NODE_ENV === "production",
   maxAge: COOKIE_MAX_AGE,
 });

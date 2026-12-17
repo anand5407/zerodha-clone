@@ -13,10 +13,21 @@ const cookieParser = require("cookie-parser");
 
 const app= express();
 const allowedOrigins = [
-  process.env.FRONTEND_ORIGIN || "http://localhost:5175",
-  process.env.DASHBOARD_ORIGIN || "http://localhost:5174",
-];
-app.use(cors({ origin: allowedOrigins, credentials: true }));
+  process.env.FRONTEND_ORIGIN,
+  process.env.DASHBOARD_ORIGIN,
+  "http://localhost:5175",
+  "http://localhost:5174",
+].filter(Boolean);
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+      return;
+    }
+    callback(new Error(`Origin not allowed by CORS: ${origin}`));
+  },
+  credentials: true,
+}));
 app.use(express.json());
 app.use(cookieParser());
 
@@ -35,6 +46,10 @@ async function startServer() {
     process.exitCode = 1;
   }
 }
+
+app.get("/health", (req, res) => {
+  res.json({ status: "ok" });
+});
 
 app.use("/",authRoute);
 app.use(authMiddleware);
