@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import api from "../../api";
 
 const DASHBOARD_URL =
-  import.meta.env.VITE_DASHBOARD_URL || "http://localhost:5174";
+  import.meta.env.VITE_DASHBOARD_URL ||
+  "https://zerodha-clone-pz73.vercel.app";
 
 export default function SignUp() {
   const [formData, setFormData] = useState({

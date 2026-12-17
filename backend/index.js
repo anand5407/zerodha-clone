@@ -15,6 +15,8 @@ const app= express();
 const allowedOrigins = [
   process.env.FRONTEND_ORIGIN,
   process.env.DASHBOARD_ORIGIN,
+  "https://zerodha-clone-iota-woad.vercel.app",
+  "https://zerodha-clone-pz73.vercel.app",
   "http://localhost:5175",
   "http://localhost:5174",
 ].filter(Boolean);

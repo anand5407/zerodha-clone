@@ -2,7 +2,8 @@ import { useState } from "react";
 import api from "../../api";
 
 const DASHBOARD_URL =
-  import.meta.env.VITE_DASHBOARD_URL || "http://localhost:5174";
+  import.meta.env.VITE_DASHBOARD_URL ||
+  "https://zerodha-clone-pz73.vercel.app";
 
 export default function Login() {
   const [formData, setFormData] = useState({

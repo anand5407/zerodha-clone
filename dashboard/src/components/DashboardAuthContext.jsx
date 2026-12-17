@@ -3,7 +3,8 @@ import api from "../api";
 
 const DashboardAuthContext = createContext(null);
 const LOGIN_URL =
-  import.meta.env.VITE_LOGIN_URL || "http://localhost:5175/login";
+  import.meta.env.VITE_LOGIN_URL ||
+  "https://zerodha-clone-iota-woad.vercel.app/login";
 
 export function DashboardAuthProvider({ children }) {
   const [user, setUser] = useState(null);
