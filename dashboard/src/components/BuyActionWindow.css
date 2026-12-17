@@ -1,0 +1,159 @@
+.buy-action-window {
+  --radius: 6px;
+  width: 420px;
+  min-height: 230px;
+  background: #fff;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  z-index: 1000;
+  border-radius: var(--radius);
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+.buy-action-window::before {
+  content: "Buy Order";
+  display: block;
+  background: #4184f3;
+  color: #fff;
+  padding: 14px 18px;
+  font-size: 15px;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+.buy-action-window .regular-order {
+  padding: 22px 24px 18px;
+  background: #fff;
+}
+
+.buy-action-window .inputs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+}
+
+.buy-action-window .inputs fieldset {
+  flex: 1;
+  height: 58px;
+  box-sizing: border-box;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  margin: 0;
+  background: #fff;
+}
+
+.buy-action-window .inputs fieldset:focus-within {
+  border: 1px solid #4184f3;
+}
+
+.buy-action-window .inputs fieldset legend {
+  margin-left: 10px;
+  padding: 0 5px;
+  color: #666;
+  font-size: 11px;
+}
+
+.buy-action-window .inputs fieldset input {
+  width: 100%;
+  height: 35px;
+  border: none;
+  outline: none;
+  padding: 0 12px;
+  box-sizing: border-box;
+  font-size: 15px;
+  color: #333;
+  background: transparent;
+}
+
+.buy-action-window .inputs fieldset input:focus {
+  outline: none;
+}
+
+.buy-action-window .inputs fieldset input::-webkit-inner-spin-button,
+.buy-action-window .inputs fieldset input::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+.buy-action-window .buttons {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-top: 1px solid #eee;
+  background: #fafafa;
+}
+
+.buy-action-window .buttons span {
+  font-size: 12px;
+  color: #777;
+}
+
+.buy-action-window .buttons div {
+  display: flex;
+  gap: 8px;
+}
+
+.buy-action-window .btn {
+  border: none;
+  padding: 9px 20px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.buy-action-window .btn-blue {
+  background: #4184f3;
+  color: #fff;
+}
+
+.buy-action-window .btn-blue:hover {
+  background: #296fe8;
+}
+
+.buy-action-window .btn-blue:active {
+  transform: translateY(1px);
+}
+
+.buy-action-window .btn-grey {
+  background: #e5e5e5;
+  color: #555;
+}
+
+.buy-action-window .btn-grey:hover {
+  background: #d2d2d2;
+}
+
+@media (max-width: 600px) {
+  .buy-action-window {
+    width: 90%;
+    max-width: 420px;
+  }
+
+  .buy-action-window .inputs {
+    gap: 10px;
+  }
+
+  .buy-action-window .buttons {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .buy-action-window .buttons div {
+    width: 100%;
+  }
+
+  .buy-action-window .btn {
+    flex: 1;
+  }
+}
